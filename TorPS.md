@@ -14,4 +14,4 @@ TorPS provides five models of Tor network use,  which each consist of a sequence
 4. **WorstPort.** This model modifies the **Typical** model by replacing the port numbers with 6523, which is a pro used by the gobby editor.
 5. **BestPort.** This model modifies the **Typical** model by replacing the port numbers with the HTTPS port 443.
 
-![User model stream activity](./torps user model stream activity.pdf)
+![User model stream activity](./torps user model stream activity.png)
