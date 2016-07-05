@@ -28,12 +28,21 @@ ssize_t get_sync_num(){
 	/*get global chan*/
 	/*get first circuit for each chan*/
 	sync_num = MAXIMUM_SIZE;
-	for(i=0; i<num_chans; i++){
-		circ = ewma_pick_active_circuit(chan->cmux, chan->cmux->ewma_policy_data_t);
-		if(circ->num_cells < sync_num)
-			sync_num = circ->n_chan_cells->n.
+	if(all_channels && smartlist_len(all_channels)>0){
+		SMARTLIST_FOREACH_BEGIN(all_channels, channel_t *, curr){
+			circa = curr->cmux->policy->pick_active_circuit(curr->cmux, curr->cmux->policy_data)
+			if(circ->num_cells < sync_num)
+				sync_num = circ->num_cells;
+		}
+		SMARTLIST_FOREACH_END(curr);
 	}
 	return sync_num;
+}
+```
+
+```c
+MOCK_IMPL(sszie, channel_flush_some_cells), (channel_t *chan, ssize_t num_cells)){
+	channel_flush_sync_cells(chan, get_sync_num());
 }
 ```
 
