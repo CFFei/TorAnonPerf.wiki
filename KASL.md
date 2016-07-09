@@ -30,7 +30,7 @@ ssize_t get_sync_num(){
 	sync_num = MAXIMUM_SIZE;
 	if(all_channels && smartlist_len(all_channels)>0){
 		SMARTLIST_FOREACH_BEGIN(all_channels, channel_t *, curr){
-			circa = curr->cmux->policy->pick_active_circuit(curr->cmux, curr->cmux->policy_data)
+			circ = curr->cmux->policy->pick_active_circuit(curr->cmux, curr->cmux->policy_data)
 			if(circ->num_cells < sync_num)
 				sync_num = circ->num_cells;
 		}
@@ -50,4 +50,14 @@ MOCK_IMPL(sszie, channel_flush_some_cells), (channel_t *chan, ssize_t num_cells)
 
 1. [x] minheap (using EWMA).
 2. [ ] maxheap.
+
+## Change list 1
+
+1. `scheduler.c cf1->cf2`
+2. `scheduler.c cf3->cf4`
+3. `scheduler.c cf5->cf6`
+4. `scheduler.c cf7->cf8`
+5. `scheduler.c cf1->cf2`
+6. `channel.h cf9->cf10`
+7. `channel.c cf11->cf12`
 
